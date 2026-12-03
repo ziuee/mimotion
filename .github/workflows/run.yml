@@ -15,7 +15,7 @@ jobs:
 
       - name: 随机等待（让每天执行时间随机）
         run: |
-          DELAY=$((RANDOM % 5400))
+          DELAY=$((RANDOM % 1260))
           echo "本次随机等待 $((DELAY / 60)) 分 $((DELAY % 60)) 秒"
           sleep $DELAY
 
