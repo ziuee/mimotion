@@ -1,17 +1,17 @@
 name: 刷步数
 
 on:
-  schedule:
-    - cron: '38 22,0,2,4,6,8 * * *'
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5   # <--- 加上这一行！代表最多跑5分钟，超时自动失败
+    timeout-minutes: 60
     steps:
       - name: Checkout codes
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.PAT }} #此处PAT需要申请，教程详见：README
 
       - name: Update system and install zsh
         run: |
@@ -19,7 +19,7 @@ jobs:
           sudo -E apt-get install zsh -y
 
       - name: 初始化Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.10"
 
@@ -36,5 +36,5 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add .
-          git diff --quiet && git diff --staged --quiet || git commit -m "Update tokens"
-          git push
+          git diff --cached --quiet || git commit -m "persist tokens trigger by ${{ github.event_name }}"
+          git push origin master
