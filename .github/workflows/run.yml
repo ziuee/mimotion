@@ -6,12 +6,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - name: Checkout codes
         uses: actions/checkout@v5
         with:
           token: ${{ secrets.PAT }} #此处PAT需要申请，教程详见：README
+
+      - name: 随机等待（让每天执行时间随机）
+        run: |
+          DELAY=$((RANDOM % 5400))
+          echo "本次随机等待 $((DELAY / 60)) 分 $((DELAY % 60)) 秒"
+          sleep $DELAY
 
       - name: Update system and install zsh
         run: |
